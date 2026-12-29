@@ -605,6 +605,31 @@
 </head>
 <body>
 
+<script>
+  let wakeLock = null;
+
+  async function enableWakeLock() {
+    if (!('wakeLock' in navigator)) return;
+    try {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => {
+        console.log('Wake Lock released');
+      });
+    } catch (err) {
+      console.error(`${err.name}: ${err.message}`);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', enableWakeLock);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      enableWakeLock();
+    }
+  });
+</script>
+
+
 <button class="pwa-install-btn" id="pwa-install-btn" type="button">Install App</button>
 
 <div class="screen-frame">
